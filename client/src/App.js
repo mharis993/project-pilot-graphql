@@ -3,11 +3,31 @@ import { ApolloClient, InMemoryCache, ApolloLink } from '@apollo/client';
 import { ApolloProvider } from "@apollo/client/react";
 import { HttpLink } from '@apollo/client/link/http';
 import Clients from "./components/Clients";
+import AddClientModal from "./components/AddClientModal";
+
+const cache = new InMemoryCache({
+  typePolicies: {
+    Query: {
+      fields: {
+        clients: {
+          merge(existing, incoming) {
+            return incoming;
+          }
+        },
+        projects: {
+          merge(existing, incoming) {
+            return incoming;
+          }
+        }
+      }
+    }
+  }
+});
 
 const httpLink = new HttpLink({ uri: "http://localhost:5000/graphql" });
 
 const client = new ApolloClient({
-  cache: new InMemoryCache(),
+  cache: cache,
   link: ApolloLink.from([httpLink]),
 });
 
@@ -17,6 +37,7 @@ function App() {
       <ApolloProvider client={client} >
         <Header />
         <div className="container">
+          <AddClientModal />
           <Clients />
         </div>
       </ApolloProvider>
