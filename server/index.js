@@ -1,5 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
+import cors from 'cors';
 import { graphqlHTTP } from 'express-graphql';
 import { CustomGraphQLSchema } from './schema/schema.js';
 import colors from 'colors';
@@ -12,6 +13,8 @@ const app = express();
 
 // Connect to MongoDB
 connectMongoDb();
+
+app.use(cors())
 
 // Middleware
 app.use('/graphql', graphqlHTTP({
