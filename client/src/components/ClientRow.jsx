@@ -1,7 +1,8 @@
-import { FaTrash } from 'react-icons/fa';
+import { FaEye, FaTrash } from 'react-icons/fa';
 import { DELETE_CLIENT } from '../mutations/clientMutations';
 import { useMutation } from '@apollo/client/react';
 import { GET_CLIENTS } from '../Queries/clientQueries';
+import { Link } from 'react-router-dom';
 
 function ClientRow({ client }) {
     const [ deleteClient ] = useMutation(DELETE_CLIENT, {
@@ -22,8 +23,11 @@ function ClientRow({ client }) {
             <td>{client.email}</td>
             <td>{client.phone}</td>
             <td>
+                <Link to={`/clients/${client.id}`} className='btn btn-info btn-sm me-2'>
+                    <FaEye className='icon' />
+                </Link>
                 <button onClick={deleteClient} className='btn btn-danger btn-sm'>
-                    <FaTrash /> Delete
+                    <FaTrash className='icon' />
                 </button>
             </td>
         </tr>

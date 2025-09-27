@@ -3,6 +3,8 @@ import { GET_PROJECT } from "../Queries/projectQueries";
 import { Link, useParams } from "react-router-dom";
 import Spinner from "../components/Spinner";
 import ClientInfo from "../components/ClientInfo";
+import DeleteProjectButton from "../components/DeleteProjectButton";
+import EditProjectForm from "../components/EditProjectForm";
 
 
 function Project() {
@@ -27,6 +29,10 @@ function Project() {
                     <p className="lead">{data.project.status}</p>
 
                     <ClientInfo client={data.project.client} />
+
+                    <EditProjectForm project={data.project} />
+
+                    <DeleteProjectButton projectId={data.project.id} />
                 </div>
             )}
         </>
