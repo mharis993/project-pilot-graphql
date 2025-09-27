@@ -27,6 +27,10 @@ function AddClientModal() {
         if (name.trim() === '' || email.trim() === '' || phone.trim() === '') return alert('Please fill in all fields');
 
         addClient();
+
+        setName('');
+        setEmail('');
+        setPhone('');
     }
 
     return (

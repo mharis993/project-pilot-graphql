@@ -31,6 +31,11 @@ function AddProjectModal() {
         if (name.trim() === '' || description.trim() === '' || status.trim() === '') return alert('Please fill in all fields');
 
         addProject();
+
+        setName('');
+        setDescription('');
+        setStatus('new');
+        setClientId('');
     }
 
     if (loading) return null;

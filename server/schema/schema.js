@@ -88,6 +88,12 @@ const Mutation = new GraphQLObjectType({
                 id: { type: GraphQLNonNull(GraphQLID) },
             },
             resolve(parent, args) {
+                async function deleteRelatedProjects() {
+                    await Project.deleteMany({ clientId: args.id });
+                }
+
+                deleteRelatedProjects();
+
                 return Client.findByIdAndDelete(args.id);
             },
         },

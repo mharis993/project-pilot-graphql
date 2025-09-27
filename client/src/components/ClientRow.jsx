@@ -3,18 +3,19 @@ import { DELETE_CLIENT } from '../mutations/clientMutations';
 import { useMutation } from '@apollo/client/react';
 import { GET_CLIENTS } from '../Queries/clientQueries';
 import { Link } from 'react-router-dom';
+import { GET_PROJECTS } from '../Queries/projectQueries';
 
 function ClientRow({ client }) {
-    const [ deleteClient ] = useMutation(DELETE_CLIENT, {
+    const [deleteClient] = useMutation(DELETE_CLIENT, {
         variables: { id: client.id },
-        update(cache, { data: { deleteClient } }) {
-            const { clients } = cache.readQuery({ query: GET_CLIENTS });
-            cache.writeQuery({
-                query: GET_CLIENTS,
-                data: { clients: clients.filter(client => client.id !== deleteClient.id) }
-            });
-        }
-        // refetchQueries: [{ query: GET_CLIENTS }] // refetch all queries (can slow down the app)
+        // update(cache, { data: { deleteClient } }) {
+        //     const { clients } = cache.readQuery({ query: GET_CLIENTS });
+        //     cache.writeQuery({
+        //         query: GET_CLIENTS,
+        //         data: { clients: clients.filter(client => client.id !== deleteClient.id) }
+        //     });
+        // }
+        refetchQueries: [{ query: GET_CLIENTS }, { query: GET_PROJECTS }] // refetch all queries (can slow down the app)
     });
 
     return (
