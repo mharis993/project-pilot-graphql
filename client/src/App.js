@@ -1,12 +1,15 @@
-import Header from "./components/Header";
 import { ApolloClient, InMemoryCache, ApolloLink } from '@apollo/client';
 import { ApolloProvider } from "@apollo/client/react";
 import { HttpLink } from '@apollo/client/link/http';
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
 import Project from "./pages/Project";
 import Client from "./pages/Client";
+import Main from "./components/Main";
+import Clients from './pages/Clients';
 
 const cache = new InMemoryCache({
   typePolicies: {
@@ -39,17 +42,22 @@ function App() {
     <>
       <ApolloProvider client={client} >
         <Router>
-          <Header />
-          <div className="container">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/projects/:id" element={<Project />} />
-              <Route path="/clients/:id" element={<Client />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </div>
+          <Main >
+            <div className="flex flex-1 h-full">
+              <div className="flex h-full w-full flex-1 flex-col gap-2 overflow-y-scroll rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10">
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/projects/:id" element={<Project />} />
+                  <Route path="/clients" element={<Clients />} />
+                  <Route path="/clients/:id" element={<Client />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </div>
+            </div>
+            <ToastContainer position="bottom-right" autoClose={5000} />
+          </Main>
         </Router>
-      </ApolloProvider>
+      </ApolloProvider >
     </>
   );
 }

@@ -6,6 +6,10 @@ export const GET_CLIENTS = gql`
             id
             name
             email
+            industry
+            location
+            role
+            social
             phone
         }
     }
@@ -17,6 +21,10 @@ export const GET_CLIENT = gql`
             id
             name
             email
+            industry
+            location
+            role
+            social
             phone
         }
     }

@@ -10,11 +10,15 @@ const ClientType = new GraphQLObjectType({
         id: { type: GraphQLID },
         name: { type: GraphQLString },
         email: { type: GraphQLString },
+        industry: { type: GraphQLString },
+        location: { type: GraphQLString },
+        role: { type: GraphQLString },
+        social: { type: GraphQLString },
         phone: { type: GraphQLString },
     }),
 });
 
-// Project typw
+// Project type
 const ProjectType = new GraphQLObjectType({
     name: "Project",
     fields: () => ({
@@ -71,12 +75,20 @@ const Mutation = new GraphQLObjectType({
             args: {
                 name: { type: GraphQLNonNull(GraphQLString) },
                 email: { type: GraphQLNonNull(GraphQLString) },
+                industry: { type: GraphQLNonNull(GraphQLString) },
+                location: { type: GraphQLNonNull(GraphQLString) },
+                role: { type: GraphQLNonNull(GraphQLString) },
+                social: { type: GraphQLString },
                 phone: { type: GraphQLNonNull(GraphQLString) },
             },
             resolve(parent, args) {
                 const client = new Client({
                     name: args.name,
                     email: args.email,
+                    industry: args.industry,
+                    location: args.location,
+                    role: args.role,
+                    social: args.social,
                     phone: args.phone,
                 });
                 return client.save();
@@ -95,6 +107,36 @@ const Mutation = new GraphQLObjectType({
                 deleteRelatedProjects();
 
                 return Client.findByIdAndDelete(args.id);
+            },
+        },
+        updateClient: {
+            type: ClientType,
+            args: {
+                id: { type: GraphQLNonNull(GraphQLID) },
+                name: { type: GraphQLNonNull(GraphQLString) },
+                email: { type: GraphQLNonNull(GraphQLString) },
+                industry: { type: GraphQLNonNull(GraphQLString) },
+                location: { type: GraphQLNonNull(GraphQLString) },
+                role: { type: GraphQLNonNull(GraphQLString) },
+                social: { type: GraphQLString },
+                phone: { type: GraphQLNonNull(GraphQLString) },
+            },
+            resolve(parent, args) {
+                return Client.findByIdAndUpdate(
+                    args.id,
+                    {
+                        $set: {
+                            name: args.name,
+                            email: args.email,
+                            industry: args.industry,
+                            location: args.location,
+                            role: args.role,
+                            social: args.social,
+                            phone: args.phone,
+                        },
+                    },
+                    { new: true }
+                );
             },
         },
         addProject: {
