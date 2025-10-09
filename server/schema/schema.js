@@ -32,6 +32,11 @@ const ProjectType = new GraphQLObjectType({
         name: { type: GraphQLString },
         description: { type: GraphQLString },
         status: { type: GraphQLString },
+        labels: { type: GraphQLString },
+        category: { type: GraphQLString },
+        avatarUrl: { type: GraphQLString },
+        budget: { type: GraphQLString },
+        estimates: { type: GraphQLString },
     }),
 });
 
@@ -144,6 +149,11 @@ const Mutation = new GraphQLObjectType({
             args: {
                 name: { type: GraphQLNonNull(GraphQLString) },
                 description: { type: GraphQLNonNull(GraphQLString) },
+                labels: { type: GraphQLString },
+                category: { type: GraphQLString },
+                avatarUrl: { type: GraphQLString },
+                budget: { type: GraphQLNonNull(GraphQLString) },
+                estimates: { type: GraphQLNonNull(GraphQLString) },
                 status: {
                     type: new GraphQLEnumType({
                         name: "ProjectStatus",
@@ -162,6 +172,11 @@ const Mutation = new GraphQLObjectType({
                     name: args.name,
                     description: args.description,
                     status: args.status,
+                    labels: args.labels,
+                    category: args.category,
+                    avatarUrl: args.avatarUrl,
+                    budget: args.budget,
+                    estimates: args.estimates,
                     clientId: args.clientId,
                 });
                 return project.save();
@@ -182,6 +197,11 @@ const Mutation = new GraphQLObjectType({
                 id: { type: GraphQLNonNull(GraphQLID) },
                 name: { type: GraphQLNonNull(GraphQLString) },
                 description: { type: GraphQLNonNull(GraphQLString) },
+                labels: { type: GraphQLString },
+                category: { type: GraphQLString },
+                avatarUrl: { type: GraphQLString },
+                budget: { type: GraphQLString },
+                estimates: { type: GraphQLString },
                 status: {
                     type: new GraphQLEnumType({
                         name: "ProjectStatusUpdate",
@@ -200,6 +220,11 @@ const Mutation = new GraphQLObjectType({
                         $set: {
                             name: args.name,
                             description: args.description,
+                            labels: args.labels,
+                            category: args.category,
+                            avatarUrl: args.avatarUrl,
+                            budget: args.budget,
+                            estimates: args.estimates,
                             status: args.status,
                         },
                     },

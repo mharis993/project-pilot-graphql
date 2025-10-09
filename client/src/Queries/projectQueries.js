@@ -6,6 +6,22 @@ export const GET_PROJECTS = gql`
             id
             name
             status
+            description
+            labels
+            category
+            avatarUrl
+            budget
+            estimates
+            client {
+                id
+                name
+                email
+                phone
+                location
+                role
+                social
+                industry
+            }
         }
     }
 `;
@@ -16,12 +32,21 @@ export const GET_PROJECT = gql`
             id
             name
             description
+            labels
+            category
+            avatarUrl
+            budget
+            estimates
             status
             client {
                 id
                 name
                 email
                 phone
+                location
+                role
+                social
+                industry
             }
         }
     }

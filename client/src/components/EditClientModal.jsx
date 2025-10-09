@@ -7,7 +7,7 @@ import { UPDATE_CLIENT } from "../mutations/clientMutations";
 
 const INITIAL_STATE = { name: '', email: '', phone: '', industry: '', location: '', role: '', social: '' };
 
-const EditClientModal = ({ show, onClose, client, onUpdate }) => {
+const EditClientModal = ({ show, onClose, client }) => {
     const [clientData, setClientData] = useState(INITIAL_STATE);
 
     useEffect(() => {
@@ -57,7 +57,7 @@ const EditClientModal = ({ show, onClose, client, onUpdate }) => {
         // Show success message
         toast.success('Client has been updated successfully!');
         // Reset form
-        setClientData(INITIAL_STATE);
+        // setClientData(INITIAL_STATE);
         // Close modal after successful update
         onClose();
     }

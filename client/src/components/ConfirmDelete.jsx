@@ -1,24 +1,9 @@
-import { DELETE_CLIENT } from '../mutations/clientMutations';
-import { useMutation } from '@apollo/client/react';
-import { GET_CLIENTS } from '../Queries/clientQueries';
 import { toast } from 'react-toastify';
 
-export default function ConfirmDelete({ open, client, onClose }) {
-    const [deleteClient] = useMutation(DELETE_CLIENT, {
-        variables: { id: client?.id },
-        update(cache, { data: { deleteClient } }) {
-            const { clients } = cache.readQuery({ query: GET_CLIENTS });
-            cache.writeQuery({
-                query: GET_CLIENTS,
-                data: { clients: clients.filter(client => client?.id !== deleteClient.id) }
-            });
-        }
-        // refetchQueries: [{ query: GET_CLIENTS }] // refetch all queries (can slow down the app)
-    });
-
+export default function ConfirmDelete({ open, onClose, onConfirm, confirmMessage }) {
     function onConfirmDelete() {
-        deleteClient();
-        toast.success('Client has been deleted successfully!');
+        onConfirm();
+        toast.success('Deleted successfully!');
         onClose();
     }
 
@@ -26,7 +11,7 @@ export default function ConfirmDelete({ open, client, onClose }) {
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+            className="fixed m-auto inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
             onClick={onClose}
         >
             <div
@@ -34,7 +19,7 @@ export default function ConfirmDelete({ open, client, onClose }) {
                 onClick={(e) => e.stopPropagation()}
             >
                 <h2 className="text-lg font-semibold text-gray-800 mb-2">Confirm Deletion</h2>
-                <p className="text-gray-600 mb-6">{`Are you sure you want to delete ${client?.name}?`}</p>
+                <p className="text-gray-600 mb-6">{confirmMessage}</p>
 
                 <div className="flex justify-end gap-3">
                     <button

@@ -1,6 +1,6 @@
 import { useMutation } from "@apollo/client/react";
 import { useRef, useState } from "react";
-import { FaUser, FaUserPlus } from "react-icons/fa";
+import { FaUserPlus } from "react-icons/fa";
 import { ADD_CLIENT } from "../mutations/clientMutations";
 import { GET_CLIENTS } from "../Queries/clientQueries";
 import { toast } from 'react-toastify';
@@ -66,14 +66,19 @@ function ClientModal() {
                     </p>
                 </div>
 
-                <button type="button" data-bs-toggle='modal' data-bs-target='#clientModal'
-                    className="bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2 
-                   hover:bg-blue-700 active:scale-[0.98] transition-all shadow-sm"
+                <button
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#clientModal"
+                    className="flex items-center gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 
+                        text-white px-4 py-2.5 rounded-xl font-medium shadow-md hover:shadow-lg 
+                        hover:from-blue-600 hover:to-indigo-700 active:scale-[0.98] transition-all"
                 >
-                    <FaUser />
+                    <FaUserPlus className="text-white text-lg" />
                     <span>Add Client</span>
                 </button>
             </div>
+
             <div className="modal fade" id="clientModal" aria-labelledby="clientModalLabel" aria-hidden="true">
                 <div className="modal-dialog modal-dialog-centered max-w-lg">
                     <div className="modal-content border-0 shadow-lg rounded-2xl overflow-hidden">

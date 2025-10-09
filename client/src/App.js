@@ -6,10 +6,10 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
-import Project from "./pages/Project";
-import Client from "./pages/Client";
 import Main from "./components/Main";
 import Clients from './pages/Clients';
+import Boards from './pages/Boards';
+import SingleBoard from './pages/SingleBoard';
 
 const cache = new InMemoryCache({
   typePolicies: {
@@ -47,9 +47,9 @@ function App() {
               <div className="flex h-full w-full flex-1 flex-col gap-2 overflow-y-scroll rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10">
                 <Routes>
                   <Route path="/" element={<Home />} />
-                  <Route path="/projects/:id" element={<Project />} />
+                  <Route path="/boards" element={<Boards />} />
+                  <Route path="/boards/:id" element={<SingleBoard />} />
                   <Route path="/clients" element={<Clients />} />
-                  <Route path="/clients/:id" element={<Client />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </div>

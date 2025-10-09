@@ -2,17 +2,17 @@ import { IconLayoutKanban, IconListDetails, IconChecklist, IconUsersGroup, IconU
 
 export const SIDEBAR_LINKS = [
     {
-        label: "Board",
-        href: "/board",
-        icon: (
-            <IconLayoutKanban className="h-5 w-5 shrink-0 text-neutral-700" />
-        ),
-    },
-    {
         label: "Backlog",
         href: "/backlog",
         icon: (
             <IconListDetails className="h-5 w-5 shrink-0 text-neutral-700" />
+        ),
+    },
+    {
+        label: "Boards",
+        href: "/boards",
+        icon: (
+            <IconLayoutKanban className="h-5 w-5 shrink-0 text-neutral-700" />
         ),
     },
     {
