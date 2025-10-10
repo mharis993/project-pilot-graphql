@@ -16,7 +16,7 @@ const ProjectSchema = new mongoose.Schema({
     },
     avatarUrl: {
         type: String,
-        default: 'default-avatar.jpg'  
+        default: 'default-avatar.jpg'
     },
     budget: {
         type: String,

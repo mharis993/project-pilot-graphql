@@ -1,11 +1,12 @@
-import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLSchema, GraphQLList, GraphQLNonNull, GraphQLEnumType } from "graphql";
-import Project from "../models/Project.js";
-import Client from "../models/Client.js";
-
+import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLSchema, GraphQLList, GraphQLNonNull, GraphQLEnumType } from 'graphql';
+import Project from '../models/Project.js';
+import Client from '../models/Client.js';
+import User from '../models/User.js';
+import Task from '../models/Task.js';
 
 // Client type
 const ClientType = new GraphQLObjectType({
-    name: "Client",
+    name: 'Client',
     fields: () => ({
         id: { type: GraphQLID },
         name: { type: GraphQLString },
@@ -18,9 +19,25 @@ const ClientType = new GraphQLObjectType({
     }),
 });
 
+// User type
+const UserType = new GraphQLObjectType({
+    name: 'User',
+    fields: () => ({
+        id: { type: GraphQLID },
+        name: { type: GraphQLString },
+        email: { type: GraphQLString },
+        password: { type: GraphQLString },
+        title: { type: GraphQLString },
+        location: { type: GraphQLString },
+        bio: { type: GraphQLString },
+        git: { type: GraphQLString },
+        avatarUrl: { type: GraphQLString },
+    }),
+});
+
 // Project type
 const ProjectType = new GraphQLObjectType({
-    name: "Project",
+    name: 'Project',
     fields: () => ({
         id: { type: GraphQLID },
         client: {  // relationship type
@@ -40,8 +57,35 @@ const ProjectType = new GraphQLObjectType({
     }),
 });
 
+// Task type
+const TaskType = new GraphQLObjectType({
+    name: 'Task',
+    fields: () => ({
+        id: { type: GraphQLID },
+        name: { type: GraphQLString },
+        description: { type: GraphQLString },
+        status: { type: GraphQLString },
+        priority: { type: GraphQLString },
+        loggedHours: { type: GraphQLString },
+        estimatedHours: { type: GraphQLString },
+        tags: { type: GraphQLString },
+        user: {  // relationship type
+            type: UserType,
+            resolve(parent, args) {
+                return User.findById(parent.userId);
+            }
+        },
+        project: {  // relationship type
+            type: ProjectType,
+            resolve(parent, args) {
+                return Project.findById(parent.projectId);
+            }
+        },
+    }),
+});
+
 const RootQuery = new GraphQLObjectType({
-    name: "RootQueryType",
+    name: 'RootQueryType',
     fields: {
         client: {
             type: ClientType,
@@ -69,11 +113,37 @@ const RootQuery = new GraphQLObjectType({
                 return Project.find();
             },
         },
+        user: {
+            type: UserType,
+            args: { id: { type: GraphQLID } },
+            resolve(parent, args) {
+                return User.findById(args.id);
+            },
+        },
+        users: {
+            type: new GraphQLList(UserType),
+            resolve(parent, args) {
+                return User.find();
+            },
+        },
+        task: {
+            type: TaskType,
+            args: { id: { type: GraphQLID } },
+            resolve(parent, args) {
+                return Task.findById(args.id);
+            },
+        },
+        tasks: {
+            type: new GraphQLList(TaskType),
+            resolve(parent, args) {
+                return Task.find();
+            },
+        },
     }
 });
 
 const Mutation = new GraphQLObjectType({
-    name: "Mutation",
+    name: 'Mutation',
     fields: {
         addClient: {
             type: ClientType,
@@ -156,14 +226,14 @@ const Mutation = new GraphQLObjectType({
                 estimates: { type: GraphQLNonNull(GraphQLString) },
                 status: {
                     type: new GraphQLEnumType({
-                        name: "ProjectStatus",
+                        name: 'ProjectStatus',
                         values: {
-                            "new": { value: "Not Started" },
-                            "progress": { value: "In Progress" },
-                            "completed": { value: "Completed" },
+                            'new': { value: 'Not Started' },
+                            'progress': { value: 'In Progress' },
+                            'completed': { value: 'Completed' },
                         },
                     }),
-                    defaultValue: "Not Started",
+                    defaultValue: 'Not Started',
                 },
                 clientId: { type: GraphQLNonNull(GraphQLID) },
             },
@@ -188,6 +258,12 @@ const Mutation = new GraphQLObjectType({
                 id: { type: GraphQLNonNull(GraphQLID) },
             },
             resolve(parent, args) {
+                async function deleteRelatedTasks() {
+                    await Task.deleteMany({ projectId: args.id });
+                }
+                // Delete all tasks associated with the project
+                deleteRelatedTasks();
+
                 return Project.findByIdAndDelete(args.id);
             },
         },
@@ -204,11 +280,11 @@ const Mutation = new GraphQLObjectType({
                 estimates: { type: GraphQLString },
                 status: {
                     type: new GraphQLEnumType({
-                        name: "ProjectStatusUpdate",
+                        name: 'ProjectStatusUpdate',
                         values: {
-                            "new": { value: "Not Started" },
-                            "progress": { value: "In Progress" },
-                            "completed": { value: "Completed" },
+                            'new': { value: 'Not Started' },
+                            'progress': { value: 'In Progress' },
+                            'completed': { value: 'Completed' },
                         },
                     }),
                 },
@@ -231,7 +307,190 @@ const Mutation = new GraphQLObjectType({
                     { new: true }
                 );
             },
-        }
+        },
+        addUser: {
+            type: UserType,
+            args: {
+                name: { type: GraphQLNonNull(GraphQLString) },
+                email: { type: GraphQLNonNull(GraphQLString) },
+                password: { type: GraphQLNonNull(GraphQLString) },
+                title: { type: GraphQLString },
+                location: { type: GraphQLString },
+                bio: { type: GraphQLString },
+                git: { type: GraphQLString },
+                avatarUrl: { type: GraphQLString },
+            },
+            resolve(parent, args) {
+                const user = new User({
+                    name: args.name,
+                    email: args.email,
+                    password: args.password,
+                    title: args.title,
+                    location: args.location,
+                    bio: args.bio,
+                    git: args.git,
+                    avatarUrl: args.avatarUrl,
+                });
+                return user.save();
+            },
+        },
+        deleteUser: {
+            type: UserType,
+            args: {
+                id: { type: GraphQLNonNull(GraphQLID) },
+            },
+            resolve(parent, args) {
+                return User.findByIdAndDelete(args.id);
+            },
+        },
+        updateUser: {
+            type: UserType,
+            args: {
+                name: { type: GraphQLNonNull(GraphQLString) },
+                email: { type: GraphQLNonNull(GraphQLString) },
+                password: { type: GraphQLNonNull(GraphQLString) },
+                title: { type: GraphQLString },
+                location: { type: GraphQLString },
+                bio: { type: GraphQLString },
+                git: { type: GraphQLString },
+                avatarUrl: { type: GraphQLString },
+            },
+            resolve(parent, args) {
+                return User.findByIdAndUpdate(
+                    args.id,
+                    {
+                        $set: {
+                            name: args.name,
+                            email: args.email,
+                            password: args.password,
+                            title: args.title,
+                            location: args.location,
+                            bio: args.bio,
+                            git: args.git,
+                            avatarUrl: args.avatarUrl,
+                        },
+                    },
+                    { new: true }
+                );
+            },
+        },
+        addTask: {
+            type: TaskType,
+            args: {
+                name: { type: GraphQLNonNull(GraphQLString) },
+                description: { type: GraphQLString },
+                status: {
+                    type: new GraphQLEnumType({
+                        name: 'TaskStatus',
+                        values: {
+                            'new': { value: 'Not Started' },
+                            'todo': { value: 'To Do' },
+                            'progress': { value: 'In Progress' },
+                            'review': { value: 'In Review' },
+                            'qa': { value: 'QA' },
+                            'completed': { value: 'Completed' },
+                        },
+                    }),
+                    defaultValue: 'Not Started',
+                },
+                priority: {
+                    type: new GraphQLEnumType({
+                        name: 'TaskPriority',
+                        values: {
+                            'low': { value: 'Low' },
+                            'medium': { value: 'Medium' },
+                            'high': { value: 'High' },
+                        },
+                    }),
+                    defaultValue: 'Low',
+                },
+                loggedHours: { type: GraphQLString },
+                estimatedHours: { type: GraphQLString },
+                tags: { type: GraphQLString },
+                projectId: { type: GraphQLNonNull(GraphQLID) },
+                userId: { type: GraphQLID },
+            },
+            resolve(parent, args) {
+                const task = new Task({
+                    name: args.name,
+                    description: args.description,
+                    status: args.status,
+                    priority: args.priority,
+                    loggedHours: args.loggedHours,
+                    estimatedHours: args.estimatedHours,
+                    tags: args.tags,
+                    projectId: args.projectId,
+                    userId: args.userId,
+                });
+                return task.save();
+            },
+        },
+        deleteTask: {
+            type: TaskType,
+            args: {
+                id: { type: GraphQLNonNull(GraphQLID) },
+            },
+            resolve(parent, args) {
+                return Task.findByIdAndDelete(args.id);
+            },
+        },
+        updateTask: {
+            type: TaskType,
+            args: {
+                id: { type: GraphQLNonNull(GraphQLID) },
+                name: { type: GraphQLNonNull(GraphQLString) },
+                description: { type: GraphQLString },
+                status: {
+                    type: new GraphQLEnumType({
+                        name: 'TaskStatusUpdate',
+                        values: {
+                            'new': { value: 'Not Started' },
+                            'todo': { value: 'To Do' },
+                            'progress': { value: 'In Progress' },
+                            'review': { value: 'In Review' },
+                            'qa': { value: 'QA' },
+                            'completed': { value: 'Completed' },
+                        },
+                    }),
+                    defaultValue: 'Not Started',
+                },
+                priority: {
+                    type: new GraphQLEnumType({
+                        name: 'TaskPriorityUpdate',
+                        values: {
+                            'low': { value: 'Low' },
+                            'medium': { value: 'Medium' },
+                            'high': { value: 'High' },
+                        },
+                    }),
+                    defaultValue: 'Low',
+                },
+                loggedHours: { type: GraphQLString },
+                estimatedHours: { type: GraphQLString },
+                tags: { type: GraphQLString },
+                projectId: { type: GraphQLNonNull(GraphQLID) },
+                userId: { type: GraphQLID },
+            },
+            resolve(parent, args) {
+                return Task.findByIdAndUpdate(
+                    args.id,
+                    {
+                        $set: {
+                            name: args.name,
+                            description: args.description,
+                            status: args.status,
+                            priority: args.priority,
+                            loggedHours: args.loggedHours,
+                            estimatedHours: args.estimatedHours,
+                            tags: args.tags,
+                            projectId: args.projectId,
+                            userId: args.userId,
+                        },
+                    },
+                    { new: true }
+                );
+            },
+        },
     },
 });
 
