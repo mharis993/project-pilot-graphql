@@ -9,8 +9,8 @@ export const SIDEBAR_LINKS = [
         ),
     },
     {
-        label: "Boards",
-        href: "/boards",
+        label: "Projects",
+        href: "/projects",
         icon: (
             <IconLayoutKanban className="h-5 w-5 shrink-0 text-neutral-700" />
         ),

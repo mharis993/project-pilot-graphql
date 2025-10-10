@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 
 export const ADD_USER = gql`
-    mutation addUser($name: String!, $email: String!, $password: String!, $title: String!, $location: String!, $bio: String!, $git: String!, $avatarUrl: String!) {
+    mutation addUser($name: String!, $email: String!, $password: String!, $title: String, $location: String, $bio: String, $git: String, $avatarUrl: String!) {
         addUser(name: $name, email: $email, password: $password, title: $title, location: $location, bio: $bio, git: $git, avatarUrl: $avatarUrl) {
             id
             name
@@ -31,7 +31,7 @@ export const DELETE_USER = gql`
 `;
 
 export const UPDATE_USER = gql`
-    mutation updateUser($id: ID!, $name: String!, $email: String!, $password: String!, $title: String!, $location: String!, $bio: String!, $git: String!, $avatarUrl: String!) {
+    mutation updateUser($id: ID!, $name: String!, $email: String!, $password: String, $title: String, $location: String, $bio: String, $git: String, $avatarUrl: String) {
         updateUser(id: $id, name: $name, email: $email, password: $password, title: $title, location: $location, bio: $bio, git: $git, avatarUrl: $avatarUrl) {
             id
             name

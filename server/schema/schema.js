@@ -346,9 +346,10 @@ const Mutation = new GraphQLObjectType({
         updateUser: {
             type: UserType,
             args: {
+                id: { type: GraphQLNonNull(GraphQLID) },
                 name: { type: GraphQLNonNull(GraphQLString) },
                 email: { type: GraphQLNonNull(GraphQLString) },
-                password: { type: GraphQLNonNull(GraphQLString) },
+                password: { type: GraphQLString },
                 title: { type: GraphQLString },
                 location: { type: GraphQLString },
                 bio: { type: GraphQLString },

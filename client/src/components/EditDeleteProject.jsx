@@ -14,7 +14,7 @@ function EditDeleteProject({ project }) {
 
     const [deleteProject] = useMutation(DELETE_PROJECT, {
         variables: { id: project?.id },
-        onCompleted: () => navigate('/boards'),
+        onCompleted: () => navigate('/projects'),
         refetchQueries: [{ query: GET_PROJECTS }]
     });
 
@@ -26,7 +26,7 @@ function EditDeleteProject({ project }) {
                     className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-teal-500 to-teal-600 text-white rounded-lg hover:from-teal-600 hover:to-teal-700 shadow-md hover:shadow-lg transition-all"
                 >
                     <FaPencilAlt size={14} />
-                    Edit Board
+                    Edit Project
                 </button>
 
                 <button
@@ -34,7 +34,7 @@ function EditDeleteProject({ project }) {
                     className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-rose-500 to-rose-600 text-white rounded-lg hover:from-rose-600 hover:to-rose-700 shadow-md hover:shadow-lg transition-all"
                 >
                     <FaTrash size={14} />
-                    Delete Board
+                    Delete Project
                 </button>
             </div>
 

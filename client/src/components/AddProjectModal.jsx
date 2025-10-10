@@ -90,7 +90,7 @@ function AddProjectModal() {
                     </p>
                 </div>
 
-                {/* Add Board Button */}
+                {/* Add Project Button */}
                 <button
                     type="button"
                     data-bs-toggle="modal"
@@ -100,7 +100,7 @@ function AddProjectModal() {
                     hover:from-teal-600 hover:to-emerald-700 active:scale-[0.98] transition-all"
                 >
                     <FaPlusCircle className="text-white text-lg" />
-                    <span>Add Board</span>
+                    <span>Add Project</span>
                 </button>
             </div>
 

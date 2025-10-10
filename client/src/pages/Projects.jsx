@@ -20,7 +20,7 @@ const AVATAR_MAPPINGS = {
     'default-avatar.jpg': defaultAvatar
 };
 
-function Boards() {
+function Projects() {
     const { loading, error, data } = useQuery(GET_PROJECTS);
 
     if (loading) return <div className="text-center text-gray-500 mt-10">Loading projects...</div>;
@@ -44,4 +44,4 @@ function Boards() {
     )
 }
 
-export default Boards;
+export default Projects;

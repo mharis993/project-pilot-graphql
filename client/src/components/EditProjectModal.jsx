@@ -89,7 +89,7 @@ function EditProjectModal({ show, onClose, project }) {
     return (
         <>
             {/* Backdrop */}
-            <div className="modal-backdrop fade show"></div>
+            <div className="modal-backdrop m-auto fade show"></div>
 
             {/* Modal */}
             <div
