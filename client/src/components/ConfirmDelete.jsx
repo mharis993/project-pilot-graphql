@@ -1,9 +1,16 @@
 import { toast } from 'react-toastify';
 
 export default function ConfirmDelete({ open, onClose, onConfirm, confirmMessage }) {
-    function onConfirmDelete() {
-        onConfirm();
-        toast.success('Deleted successfully!');
+    async function onConfirmDelete() {
+        try {
+            // Call the onConfirm function
+            await onConfirm();
+            // Show success message
+            toast.success('Deleted successfully!');
+        } catch (error) {
+            toast.error(error.message || 'Something went wrong!');
+        }
+        // Close modal
         onClose();
     }
 

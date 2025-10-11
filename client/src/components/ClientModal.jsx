@@ -35,25 +35,29 @@ function ClientModal() {
         setClientData((prev) => ({ ...prev, [name]: value }));
     }
 
-    function onSubmit(event) {
+    async function onSubmit(event) {
         // Prevent form from submitting
         event.preventDefault();
 
         const { name, email, phone, industry, location, role } = clientData;
         // Check if required fields are filled
-        if (!name || !email || !phone || !industry || !location || !role) {
+        if (!name.trim() || !email.trim() || !phone.trim() || !industry.trim() || !location.trim() || !role.trim()) {
             toast.error('Please fill in all required fields');
             return;
         }
 
-        // Add client
-        addClient();
-        // Show success message
-        toast.success('Client added successfully!');
-        // Reset form
-        setClientData(INITIAL_STATE);
-        // Close modal
-        closeButtonRef.current.click();
+        try {
+            // Add client
+            await addClient();
+            // Show success message
+            toast.success('Client added successfully!');
+            // Reset form
+            setClientData(INITIAL_STATE);
+            // Close modal
+            closeButtonRef.current.click();
+        } catch (error) {
+            toast.error(error.message || 'Something went wrong!');
+        }
     }
 
     return (

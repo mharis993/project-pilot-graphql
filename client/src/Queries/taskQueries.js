@@ -19,7 +19,33 @@ export const GET_TASKS = gql`
             user {
                 id
                 name
-                emai
+                email
+                avatarUrl
+            }
+        }
+    }
+`;
+
+export const GET_PROJECT_TASKS = gql`
+    query getProjectTasks($id: ID!) {
+        projectTasks(id: $id) {
+            id
+            name
+            description
+            status
+            priority
+            loggedHours
+            estimatedHours
+            tags
+            project {
+                id
+                name
+                avatarUrl
+            }
+            user {
+                id
+                name
+                email
                 avatarUrl
             }
         }

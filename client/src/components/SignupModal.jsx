@@ -40,8 +40,14 @@ function SignupModal({ show, onClose, onOpenSignin }) {
         event.preventDefault();
         const { name, email, password, confirmPassword, avatarUrl } = userData;
         // Check if required fields are filled
-        if (!name || !email || !password || !confirmPassword || !avatarUrl) {
+        if (!name.trim() || !email.trim() || !password.trim() || !confirmPassword.trim() || !avatarUrl.trim()) {
             toast.error('Please fill in all required fields');
+            return;
+        }
+
+        // Check if passwords match
+        if (password.trim() !== confirmPassword.trim()) {
+            toast.error('Passwords do not match');
             return;
         }
 

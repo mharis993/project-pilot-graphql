@@ -41,25 +41,29 @@ const EditClientModal = ({ show, onClose, client }) => {
         setClientData((prev) => ({ ...prev, [name]: value }));
     }
 
-    function onSubmit(event) {
+    async function onSubmit(event) {
         // Prevent form from submitting
         event.preventDefault();
 
         const { name, email, phone, industry, location, role } = clientData;
         // Check if required fields are filled
-        if (!name || !email || !phone || !industry || !location || !role) {
+        if (!name.trim() || !email.trim() || !phone.trim() || !industry.trim() || !location.trim() || !role.trim()) {
             toast.error('Please fill in all required fields');
             return;
         }
 
-        // update client
-        updateClient();
-        // Show success message
-        toast.success('Client has been updated successfully!');
-        // Reset form
-        // setClientData(INITIAL_STATE);
-        // Close modal after successful update
-        onClose();
+        try {
+            // update client
+            updateClient();
+            // Show success message
+            toast.success('Client has been updated successfully!');
+            // Reset form
+            // setClientData(INITIAL_STATE);
+            // Close modal after successful update
+            onClose();
+        } catch (error) {
+            toast.error(error.message || 'Something went wrong!');
+        }
     }
 
     if (!show) return null;

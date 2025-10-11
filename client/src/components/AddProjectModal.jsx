@@ -54,7 +54,7 @@ function AddProjectModal() {
         setProjectData((prev) => ({ ...prev, [name]: value }));
     }
 
-    function onSubmit(event) {
+    async function onSubmit(event) {
         // Prevent form from submitting
         event.preventDefault();
 
@@ -65,14 +65,18 @@ function AddProjectModal() {
             return;
         }
 
-        // Add project
-        addProject();
-        // Show success message
-        toast.success('Project added successfully!');
-        // Reset form
-        setProjectData(INITIAL_STATE);
-        // Close modal
-        closeButtonRef.current.click();
+        try {
+            // Add project
+            await addProject();
+            // Show success message
+            toast.success('Project added successfully!');
+            // Reset form
+            setProjectData(INITIAL_STATE);
+            // Close modal
+            closeButtonRef.current.click();
+        } catch (error) {
+            toast.error(error.message || 'Something went wrong!');
+        }
     }
 
     if (loading) return null;

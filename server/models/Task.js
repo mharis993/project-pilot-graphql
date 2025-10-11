@@ -30,6 +30,7 @@ const TaskSchema = new mongoose.Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
+        default: null
     },
     projectId: {
         type: mongoose.Schema.Types.ObjectId,

@@ -12,6 +12,8 @@ import Profile from './pages/Profile';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Board from './pages/Board';
+import UserTasks from './pages/UserTasks';
+import Backlog from './pages/Backlog';
 
 const cache = new InMemoryCache({
   typePolicies: {
@@ -45,13 +47,15 @@ function App() {
       <ApolloProvider client={client} >
         <Router>
           <Main >
-            <div className="flex flex-1 h-full">
+            <div className="flex flex-1 h-full overflow-x-scroll">
               <div className="flex h-full w-full flex-1 flex-col gap-2 overflow-y-scroll rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10">
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  <Route path="/backlog" element={<Backlog />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/projects/:id" element={<ProjectDetail />} />
                   <Route path="/boards/:id" element={<Board />} />
+                  <Route path="/usertasks" element={<UserTasks />} />
                   <Route path="/clients" element={<Clients />} />
                   <Route path="/profile" element={<Profile />} />
                   <Route path="*" element={<NotFound />} />

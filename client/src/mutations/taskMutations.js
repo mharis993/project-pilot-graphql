@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 
 export const ADD_TASK = gql`
-    mutation addTask($name: String!, $description: String!, $status: TaskStatus!, $priority: TaskPriority!, $loggedHours: String!, $estimatedHours: String!, $tags: String!, $projectId: ID!, $userId: ID!) {
+    mutation addTask($name: String!, $description: String, $status: TaskStatus!, $priority: TaskPriority!, $loggedHours: String, $estimatedHours: String, $tags: String, $projectId: ID!, $userId: ID) {
         addTask(name: $name, description: $description, status: $status, priority: $priority, loggedHours: $loggedHours, estimatedHours: $estimatedHours, tags: $tags, projectId: $projectId, userId: $userId) {
             id
             name
@@ -19,7 +19,7 @@ export const ADD_TASK = gql`
             user {
                 id
                 name
-                emai
+                email
                 avatarUrl
             }
         }
@@ -45,7 +45,7 @@ export const DELETE_TASK = gql`
             user {
                 id
                 name
-                emai
+                email
                 avatarUrl
             }
         }
@@ -53,8 +53,8 @@ export const DELETE_TASK = gql`
 `;
 
 export const UPDATE_TASK = gql`
-    mutation updateTask($id: ID!, $name: String!, $description: String!, $status: TaskStatusUpdate!, $priority: TaskPriorityUpdate!, $loggedHours: String!, $estimatedHours: String!, $tags: String!) {
-        updateTask(id: $id, name: $name, description: $description, status: $status, priority: $priority, loggedHours: $loggedHours, estimatedHours: $estimatedHours, tags: $tags) {
+    mutation updateTask($id: ID!, $name: String!, $description: String, $status: TaskStatusUpdate, $priority: TaskPriorityUpdate, $loggedHours: String, $estimatedHours: String, $tags: String, $userId: ID, $projectId: ID!) {
+        updateTask(id: $id, name: $name, description: $description, status: $status, priority: $priority, loggedHours: $loggedHours, estimatedHours: $estimatedHours, tags: $tags, userId: $userId, projectId: $projectId) {
             id
             name
             description
@@ -71,7 +71,7 @@ export const UPDATE_TASK = gql`
             user {
                 id
                 name
-                emai
+                email
                 avatarUrl
             }
         }

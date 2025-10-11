@@ -139,6 +139,13 @@ const RootQuery = new GraphQLObjectType({
                 return Task.find();
             },
         },
+        projectTasks: {
+            type: new GraphQLList(TaskType),
+            args: { id: { type: GraphQLID } },
+            resolve(parent, args) {
+                return Task.find({ projectId: args.id });
+            },
+        },
     }
 });
 

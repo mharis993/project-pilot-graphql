@@ -65,19 +65,23 @@ function EditProjectModal({ show, onClose, project }) {
 
         const { name, estimates, budget, client } = projectData;
         // Check if required fields are filled
-        if (!name || !client.id || !estimates || !budget) {
+        if (!name.trim() || !client.id.trim() || !estimates.trim() || !budget.trim()) {
             toast.error('Please fill in all required fields');
             return;
         }
 
-        // u[date project
-        updateProject();
-        // Show success message
-        toast.success('Project has been updated successfully!');
-        // Reset form
-        // setProjectData(INITIAL_STATE);
-        // Close modal after successful update
-        onClose();
+        try {
+            // udate project
+            updateProject();
+            // Show success message
+            toast.success('Project has been updated successfully!');
+            // Reset form
+            // setProjectData(INITIAL_STATE);
+            // Close modal after successful update
+            onClose();
+        } catch (error) {
+            toast.error(error.message || 'Something went wrong!');
+        }
     }
 
     if (!show) return null;
