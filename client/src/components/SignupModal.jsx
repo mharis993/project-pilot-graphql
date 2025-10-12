@@ -45,13 +45,18 @@ function SignupModal({ show, onClose, onOpenSignin }) {
             return;
         }
 
+        if (password.trim().length < 8) {
+            toast.error("Password must be at least 8 characters long.");
+            return;
+        }
+
         // Check if passwords match
         if (password.trim() !== confirmPassword.trim()) {
             toast.error('Passwords do not match');
             return;
         }
 
-        try{
+        try {
             // Add user
             await addUser();
             // Show success message
@@ -104,8 +109,8 @@ function SignupModal({ show, onClose, onOpenSignin }) {
                                     key={data.avatarUrl}
                                     onClick={() => setUserData({ ...userData, avatarUrl: data.avatarUrl })}
                                     className={`w-14 h-14 rounded-full border-4 cursor-pointer overflow-hidden transition-all duration-300 ${userData.avatarUrl === data.avatarUrl
-                                            ? "border-teal-500 scale-105"
-                                            : "border-transparent hover:scale-105"
+                                        ? "border-teal-500 scale-105"
+                                        : "border-transparent hover:scale-105"
                                         }`}
                                 >
                                     <img
@@ -154,6 +159,7 @@ function SignupModal({ show, onClose, onOpenSignin }) {
                                     type="password"
                                     name="password"
                                     required
+                                    min={8}
                                     value={userData.password}
                                     onChange={handleChange}
                                     placeholder="Password"
@@ -168,6 +174,7 @@ function SignupModal({ show, onClose, onOpenSignin }) {
                                     type="password"
                                     name="confirmPassword"
                                     required
+                                    min={8}
                                     value={userData.confirmPassword}
                                     onChange={handleChange}
                                     placeholder="Confirm Password"

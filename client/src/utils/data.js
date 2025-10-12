@@ -1,13 +1,18 @@
 import {
     IconLayoutKanban,
     IconListDetails,
-    IconChecklist,
+    IconHome,
     IconUserCheck,
     IconBuildingSkyscraper,
     IconUserCircle,
 } from "@tabler/icons-react";
 
 export const SIDEBAR_LINKS = [
+    {
+        label: "Home",
+        href: "/",
+        icon: <IconHome className="h-5 w-5 shrink-0 text-neutral-700" />,
+    },
     {
         label: "Backlog",
         href: "/backlog",

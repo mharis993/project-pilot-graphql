@@ -46,8 +46,8 @@ export const UPDATE_USER = gql`
 `;
 
 export const LOGIN_USER = gql`
-    mutation loginUser($email: String!, $password: String!) {
-        loginUser(email: $email, password: $password) {
+    mutation login($email: String!, $password: String!) {
+        login(email: $email, password: $password) {
             id
             name
             email
@@ -57,5 +57,11 @@ export const LOGIN_USER = gql`
             git
             avatarUrl
         }
+    }
+`;
+
+export const LOGOUT_USER = gql`
+    mutation {
+        logout
     }
 `;

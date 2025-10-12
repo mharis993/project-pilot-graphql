@@ -1,20 +1,48 @@
+import { useMutation } from "@apollo/client/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
+import { LOGIN_USER } from "../mutations/userMutations";
+import { toast } from "react-toastify";
+import { useUser } from "../context/userContext";
 
 function SigninModal({ show, onClose, onOpenSignup }) {
-    const [formData, setFormData] = useState({
-        email: "",
-        password: "",
+    const { setUser } = useUser();
+    const [formData, setFormData] = useState({ email: "", password: "" });
+    const [loginUser] = useMutation(LOGIN_USER, {
+        variables: {
+            email: formData.email,
+            password: formData.password,
+        },
     });
 
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
+    const handleChange = (event) => {
+        setFormData({ ...formData, [event.target.name]: event.target.value });
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log("Signing in with:", formData);
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        // Check if required fields are filled
+        if (!formData.email.trim() || !formData.password.trim()) {
+            toast.error('Please fill in all required fields');
+            return;
+        }
+
+        try {
+            // login user
+            const response = await loginUser();
+            // Show success message
+            toast.success('User has been logged in successfully!');
+            // Set user in context
+            setUser(response.data.login);
+            // Reset form
+            setFormData({ email: "", password: "" });
+            // Close modal
+            onClose();
+        } catch (error) {
+            toast.error(error.message || 'Something went wrong!');
+        }
     };
 
     return (

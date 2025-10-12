@@ -1,8 +1,10 @@
-import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLSchema, GraphQLList, GraphQLNonNull, GraphQLEnumType } from 'graphql';
+import { GraphQLObjectType, GraphQLID, GraphQLString, GraphQLSchema, GraphQLList, GraphQLNonNull, GraphQLEnumType, GraphQLBoolean } from 'graphql';
 import Project from '../models/Project.js';
 import Client from '../models/Client.js';
 import User from '../models/User.js';
 import Task from '../models/Task.js';
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 // Client type
 const ClientType = new GraphQLObjectType({
@@ -327,11 +329,14 @@ const Mutation = new GraphQLObjectType({
                 git: { type: GraphQLString },
                 avatarUrl: { type: GraphQLString },
             },
-            resolve(parent, args) {
+            async resolve(parent, args) {
+                const salt = await bcrypt.genSalt(12);
+                const hashedPassword = await bcrypt.hash(args.password, salt);
+
                 const user = new User({
                     name: args.name,
                     email: args.email,
-                    password: args.password,
+                    password: hashedPassword,
                     title: args.title,
                     location: args.location,
                     bio: args.bio,
@@ -363,14 +368,21 @@ const Mutation = new GraphQLObjectType({
                 git: { type: GraphQLString },
                 avatarUrl: { type: GraphQLString },
             },
-            resolve(parent, args) {
+            async resolve(parent, args) {
+                let password = args.password;
+                // Hash password
+                if (args.password) {
+                    const salt = await bcrypt.genSalt(12);
+                    password = await bcrypt.hash(args.password, salt);
+                }
+
                 return User.findByIdAndUpdate(
                     args.id,
                     {
                         $set: {
                             name: args.name,
                             email: args.email,
-                            password: args.password,
+                            password: password,
                             title: args.title,
                             location: args.location,
                             bio: args.bio,
@@ -380,6 +392,76 @@ const Mutation = new GraphQLObjectType({
                     },
                     { new: true }
                 );
+            },
+        },
+        login: {
+            type: UserType,
+            args: {
+                email: { type: GraphQLNonNull(GraphQLString) },
+                password: { type: GraphQLNonNull(GraphQLString) },
+            },
+            async resolve(parent, args, { res }) {
+                const user = await User.findOne({ email: args.email });
+                // Check if user exists
+                if (!user) {
+                    throw new Error('User not found');
+                }
+                // Check if password is correct
+                const isPasswordValid = await bcrypt.compare(args.password, user.password);
+                // Check if password is correct
+                if (!isPasswordValid) throw new Error('Invalid password');
+
+                // Generate tokens
+                const accessToken = jwt.sign(
+                    { userId: user._id },
+                    process.env.ACCESS_TOKEN_SECRET,
+                    { expiresIn: "15m" }
+                );
+
+                const refreshToken = jwt.sign(
+                    { userId: user._id },
+                    process.env.REFRESH_TOKEN_SECRET,
+                    { expiresIn: "7d" }
+                );
+
+                // Store tokens in HTTP-only cookies
+                res.cookie("access_token", accessToken, {
+                    httpOnly: true,
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "Strict",
+                    maxAge: 15 * 60 * 1000,
+                });
+
+                res.cookie("refresh_token", refreshToken, {
+                    httpOnly: true,
+                    secure: process.env.NODE_ENV === "production",
+                    sameSite: "Strict",
+                    maxAge: 7 * 24 * 60 * 60 * 1000,
+                });
+                return user;
+            },
+        },
+        logout: {
+            type: GraphQLBoolean,
+            resolve(parent, args, { res }) {
+                try {
+                    // Clear authentication cookies
+                    res.clearCookie("access_token", {
+                        httpOnly: true,
+                        secure: process.env.NODE_ENV === "production",
+                        sameSite: "Strict",
+                    });
+                    res.clearCookie("refresh_token", {
+                        httpOnly: true,
+                        secure: process.env.NODE_ENV === "production",
+                        sameSite: "Strict",
+                    });
+
+                    return true;
+                } catch (err) {
+                    console.log("Logout failed:", err);
+                    return false;
+                }
             },
         },
         addTask: {

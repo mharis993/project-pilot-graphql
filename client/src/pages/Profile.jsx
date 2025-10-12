@@ -11,6 +11,8 @@ import { useMutation, useQuery } from "@apollo/client/react";
 import { GET_USER } from "../Queries/userQueries";
 import { UPDATE_USER } from "../mutations/userMutations";
 import { useEffect, useState } from "react";
+import { useUser } from "../context/userContext";
+import { useNavigate } from "react-router-dom";
 
 const USER_AVATARS = {
     'user1-avatar.png': userOneAvatar,
@@ -21,8 +23,10 @@ const USER_AVATARS = {
 };
 
 function Profile() {
-    const userId = '68e9751216f9ec8933d19fe0';
-    const { loading, error, data } = useQuery(GET_USER, { variables: { id: userId } });
+    const { user } = useUser();
+    const navigator = useNavigate();
+
+    const { loading, error, data } = useQuery(GET_USER, { variables: { id: user?.id } });
     const [userData, setUserData] = useState({});
 
     useEffect(() => {
@@ -33,7 +37,7 @@ function Profile() {
 
     const [updateUser] = useMutation(UPDATE_USER, {
         variables: {
-            id: userId,
+            id: user?.id,
             name: userData?.name,
             email: userData?.email,
             password: userData?.password,
@@ -69,6 +73,9 @@ function Profile() {
             toast.error(error.message || 'Something went wrong!');
         }
     };
+
+    // Check if user is logged in
+    if (!user) return navigator('/');
 
     if (loading) return <div className="text-center text-gray-500 mt-10">Loading profile...</div>;
 

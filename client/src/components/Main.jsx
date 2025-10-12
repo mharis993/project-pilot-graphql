@@ -3,7 +3,7 @@ import { Sidebar, SidebarBody, SidebarLink } from "./ui/Sidebar";
 import { twMerge } from "tailwind-merge";
 import { SIDEBAR_LINKS } from "../utils/data";
 import projectLogo from '../assets/project-logo.png';
-import userLogo from '../assets/default-user-avatar.png';
+import UserInfo from "./UserInfo.jsx";
 
 export default function Main({ children }) {
     const [open, setOpen] = useState(false);
@@ -39,16 +39,21 @@ export default function Main({ children }) {
                             ))}
                         </div>
                     </div>
-                    <div>
+
+                    <UserInfo />
+                    {/* <div>
                         <SidebarLink
                             link={{
-                                label: "Saad",
-                                // href: "/profile",
+                                label: user?.name || "User",
                                 icon: (
-                                    <img src={userLogo} className="h-9 w-9 shrink-0 rounded-full" alt="Avatar" />
-                                ),
+                                    <img
+                                        src={USER_AVATARS[user?.avatarUrl] || userLogo}
+                                        alt="Avatar"
+                                        className="h-9 w-9 shrink-0 rounded-full"
+                                    />
+                                )
                             }} />
-                    </div>
+                    </div> */}
                 </SidebarBody>
             </Sidebar>
             {children}
