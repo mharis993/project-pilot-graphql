@@ -12,6 +12,7 @@
     "clsx": "^2.1.1",
     "graphql": "^16.11.0",
     "lucide-react": "^0.545.0",
+    "mern-project-pilot": "file:..",
     "motion": "^12.23.22",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
