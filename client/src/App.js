@@ -1,8 +1,8 @@
 import { ApolloClient, InMemoryCache, ApolloLink } from '@apollo/client';
 import { ApolloProvider } from "@apollo/client/react";
 import { HttpLink } from '@apollo/client/link/http';
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import { ToastContainer } from 'react-toastify';
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
+import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Home from "./pages/Home";
 import NotFound from "./pages/NotFound";
@@ -14,7 +14,6 @@ import ProjectDetail from './pages/ProjectDetail';
 import Board from './pages/Board';
 import UserTasks from './pages/UserTasks';
 import Backlog from './pages/Backlog';
-import { UserProvider } from './context/userContext.js';
 
 const cache = new InMemoryCache({
   typePolicies: {
@@ -43,32 +42,69 @@ const client = new ApolloClient({
 });
 
 function App() {
+  const ProtectedRoute = ({ children }) => {
+    const currentUser = localStorage.getItem('user');
+    // If user is not authenticated
+    if (!currentUser) {
+      toast.error('Please log in to access this page!');
+      return <Navigate to="/" />;
+    }
+    // If user is authenticated
+    return children;
+  }
+
   return (
     <>
-      <UserProvider>
-        <ApolloProvider client={client} >
-          <Router>
-            <Main >
-              <div className="flex flex-1 h-full overflow-x-scroll">
-                <div className="flex h-full w-full flex-1 flex-col gap-2 overflow-y-scroll rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10">
-                  <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/backlog" element={<Backlog />} />
-                    <Route path="/projects" element={<Projects />} />
-                    <Route path="/projects/:id" element={<ProjectDetail />} />
-                    <Route path="/boards/:id" element={<Board />} />
-                    <Route path="/usertasks" element={<UserTasks />} />
-                    <Route path="/clients" element={<Clients />} />
-                    <Route path="/profile" element={<Profile />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </div>
+      <ApolloProvider client={client} >
+        <Router>
+          <Main >
+            <div className="flex flex-1 h-full overflow-x-scroll">
+              <div className="flex h-full w-full flex-1 flex-col gap-2 overflow-y-scroll rounded-tl-2xl border border-neutral-200 bg-white p-2 md:p-10">
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/backlog" element={
+                    <ProtectedRoute>
+                      <Backlog />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/projects" element={
+                    <ProtectedRoute>
+                      <Projects />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/projects/:id" element={
+                    <ProtectedRoute>
+                      <ProjectDetail />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/boards/:id" element={
+                    <ProtectedRoute>
+                      <Board />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/usertasks" element={
+                    <ProtectedRoute>
+                      <UserTasks />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/clients" element={
+                    <ProtectedRoute>
+                      <Clients />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/profile" element={
+                    <ProtectedRoute>
+                      <Profile />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
               </div>
-              <ToastContainer position="bottom-right" autoClose={5000} />
-            </Main>
-          </Router>
-        </ApolloProvider >
-      </UserProvider>
+            </div>
+            <ToastContainer position="bottom-right" autoClose={5000} />
+          </Main>
+        </Router>
+      </ApolloProvider >
     </>
   );
 }

@@ -1,6 +1,6 @@
 import { useQuery } from "@apollo/client/react";
 import { GET_PROJECT } from "../Queries/projectQueries";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { FaTasks, FaTags, FaDollarSign, FaClock, FaBuilding, FaEnvelope, FaPhone, FaMapMarkerAlt, FaIndustry, FaUserTie, FaGlobe } from "react-icons/fa";
 import bowAvatar from "../assets/bow-avatar.jpg";
 import cubeAvatar from "../assets/cube-avatar.jpg";
@@ -10,6 +10,8 @@ import rocketAvatar from "../assets/rocket-avatar.jpg";
 import headphoneAvatar from "../assets/headphone-avatar.jpg";
 import defaultAvatar from "../assets/default-avatar.jpg";
 import EditDeleteProject from "../components/EditDeleteProject";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 const AVATAR_MAPPINGS = {
     'bow-avatar.jpg': bowAvatar,
@@ -25,9 +27,9 @@ function ProjectDetail() {
     const { id } = useParams();
     const { loading, error, data } = useQuery(GET_PROJECT, { variables: { id } });
 
-    if (loading) return <div className="text-center text-gray-500 mt-10">Loading project...</div>;
+    if (loading) return <LoadingSkeleton />;
 
-    if (error) return <p>{`Error! ${error.message}`}</p>;
+    if (error) return <ErrorPage />;
 
     const project = data.project;
 
@@ -221,14 +223,14 @@ function ProjectDetail() {
                                     <FaGlobe className="text-teal-500 text-lg" /> Social:
                                 </span>
                                 {project.client?.social ? (
-                                    <a
-                                        href={project.client.social}
+                                    <Link
+                                        to={project.client.social}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="text-teal-600 font-semibold hover:underline"
                                     >
                                         View Profile
-                                    </a>
+                                    </Link>
                                 ) : (
                                     <span className="font-semibold text-gray-800">N/A</span>
                                 )}

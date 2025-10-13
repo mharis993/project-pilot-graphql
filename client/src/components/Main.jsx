@@ -41,19 +41,7 @@ export default function Main({ children }) {
                     </div>
 
                     <UserInfo />
-                    {/* <div>
-                        <SidebarLink
-                            link={{
-                                label: user?.name || "User",
-                                icon: (
-                                    <img
-                                        src={USER_AVATARS[user?.avatarUrl] || userLogo}
-                                        alt="Avatar"
-                                        className="h-9 w-9 shrink-0 rounded-full"
-                                    />
-                                )
-                            }} />
-                    </div> */}
+
                 </SidebarBody>
             </Sidebar>
             {children}

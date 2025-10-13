@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { FaSearch, FaFilter, FaClock, FaUser, FaLayerGroup, FaFlag } from "react-icons/fa";
 import { GET_TASKS } from "../Queries/taskQueries";
 import TaskModal from "../components/TaskModal";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 const statusOrder = ["Not Started", "To Do", "In Progress", "In Review", "QA", "Completed"];
 
@@ -40,8 +42,9 @@ export default function Backlog() {
         return groups;
     }, [filteredTasks]);
 
-    if (loading) return <div className="text-center text-gray-500 mt-10">Loading tasks...</div>;
-    if (error) return <div className="text-center text-red-500 mt-10">Error loading tasks.</div>;
+    if (loading) return <LoadingSkeleton />;
+
+    if (error) return <ErrorPage />;
 
     return (
         <div className="px-4 sm:px-8 py-8 min-h-screen bg-gray-50">

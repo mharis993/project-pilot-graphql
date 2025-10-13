@@ -9,6 +9,8 @@ import robotAvatar from "../assets/robot-avatar.jpg";
 import rocketAvatar from "../assets/rocket-avatar.jpg";
 import headphoneAvatar from "../assets/headphone-avatar.jpg";
 import defaultAvatar from "../assets/default-avatar.jpg";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 const AVATAR_MAPPINGS = {
     'bow-avatar.jpg': bowAvatar,
@@ -23,9 +25,9 @@ const AVATAR_MAPPINGS = {
 function Projects() {
     const { loading, error, data } = useQuery(GET_PROJECTS);
 
-    if (loading) return <div className="text-center text-gray-500 mt-10">Loading projects...</div>;
+    if (loading) return <LoadingSkeleton />;
 
-    if (error) return <div className="text-center text-red-500 mt-10">Error loading projects.</div>;
+    if (error) return <ErrorPage />;
 
     return (
         <div className="p-6 md:mb-2 mb-8">

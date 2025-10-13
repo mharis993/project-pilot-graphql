@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaTimes, FaTrash, FaEdit, FaSave, FaUndo, FaUser, FaClock, FaLayerGroup } from "react-icons/fa";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { DELETE_TASK, UPDATE_TASK } from "../mutations/taskMutations";
-import { GET_TASKS } from "../Queries/taskQueries";
+import { GET_PROJECT_TASKS, GET_TASKS } from "../Queries/taskQueries";
 import ConfirmDelete from "./ConfirmDelete";
 import { GET_USERS } from "../Queries/userQueries";
 import { toast } from "react-toastify";
@@ -48,7 +48,7 @@ const TaskModal = ({ show, onClose, task = {} }) => {
             userId: formData.userId,
             projectId: task?.project?.id
         },
-        refetchQueries: [{ query: GET_TASKS }],
+        refetchQueries: [{ query: GET_TASKS }, { query: GET_PROJECT_TASKS, variables: { id: task?.project?.id } }],
     });
 
     useEffect(() => {

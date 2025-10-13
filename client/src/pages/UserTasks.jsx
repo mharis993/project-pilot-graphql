@@ -2,33 +2,25 @@ import { useQuery } from "@apollo/client/react";
 import { GET_TASKS } from "../Queries/taskQueries";
 import { motion } from "framer-motion";
 import { FaFlag, FaClock, FaLayerGroup } from "react-icons/fa";
+import { useContext } from "react";
+import { UserContext } from "../context/userContext";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 function UserTasks() {
-    // const { user } = useUser();
-    const userId = "68e9751216f9ec8933d19fe0";
+    const { currentUser } = useContext(UserContext);
 
     const { loading, error, data } = useQuery(GET_TASKS);
 
-    if (loading)
-        return (
-            <div className="text-center text-gray-500 mt-10">
-                Loading my tasks...
-            </div>
-        );
+    if (loading) return <LoadingSkeleton />;
 
-    if (error)
-        return (
-            <div className="text-center text-red-500 mt-10">
-                Error loading my tasks.
-            </div>
-        );
+    if (error) return <ErrorPage />;
 
     // Define the order of statuses
     const STATUS_ORDER = ["To Do", "In Progress", "In Review", "QA", "Completed"];
 
     // Filter user-specific tasks
-    const userTasks =
-        data?.tasks?.filter((task) => task.user?.id === userId) || [];
+    const userTasks = data?.tasks?.filter((task) => task.user?.id === currentUser?.id) || [];
 
     // Group tasks by project
     const groupedTasks = userTasks.reduce((groups, task) => {
@@ -106,15 +98,15 @@ function UserTasks() {
                                         </div>
                                         <span
                                             className={`px-2.5 py-1 text-sm rounded-full font-semibold ${task.status === "Completed"
-                                                    ? "bg-green-100 text-green-700"
-                                                    : task.status ===
-                                                        "In Progress"
-                                                        ? "bg-blue-100 text-blue-700"
-                                                        : task.status === "To Do"
-                                                            ? "bg-gray-100 text-gray-700"
-                                                            : task.status === "QA"
-                                                                ? "bg-purple-100 text-purple-700"
-                                                                : "bg-yellow-100 text-yellow-700"
+                                                ? "bg-green-100 text-green-700"
+                                                : task.status ===
+                                                    "In Progress"
+                                                    ? "bg-blue-100 text-blue-700"
+                                                    : task.status === "To Do"
+                                                        ? "bg-gray-100 text-gray-700"
+                                                        : task.status === "QA"
+                                                            ? "bg-purple-100 text-purple-700"
+                                                            : "bg-yellow-100 text-yellow-700"
                                                 }`}
                                         >
                                             {task.status}

@@ -369,27 +369,24 @@ const Mutation = new GraphQLObjectType({
                 avatarUrl: { type: GraphQLString },
             },
             async resolve(parent, args) {
-                let password = args.password;
-                // Hash password
+                const updateData = {
+                    name: args.name,
+                    email: args.email,
+                    title: args.title,
+                    location: args.location,
+                    bio: args.bio,
+                    git: args.git,
+                };
+
+                // Hash and update password only if provided
                 if (args.password) {
                     const salt = await bcrypt.genSalt(12);
-                    password = await bcrypt.hash(args.password, salt);
+                    updateData.password = await bcrypt.hash(args.password, salt);
                 }
 
                 return User.findByIdAndUpdate(
                     args.id,
-                    {
-                        $set: {
-                            name: args.name,
-                            email: args.email,
-                            password: password,
-                            title: args.title,
-                            location: args.location,
-                            bio: args.bio,
-                            git: args.git,
-                            avatarUrl: args.avatarUrl,
-                        },
-                    },
+                    { $set: updateData },
                     { new: true }
                 );
             },

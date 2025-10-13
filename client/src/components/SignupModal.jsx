@@ -45,8 +45,8 @@ function SignupModal({ show, onClose, onOpenSignin }) {
             return;
         }
 
-        if (password.trim().length < 8) {
-            toast.error("Password must be at least 8 characters long.");
+        if (password.trim().length < 6) {
+            toast.error("Password must be at least 6 characters long.");
             return;
         }
 

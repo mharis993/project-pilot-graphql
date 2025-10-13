@@ -2,7 +2,7 @@ import { twMerge } from "tailwind-merge";
 import { useState, createContext, useContext } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { IconMenu2, IconX } from "@tabler/icons-react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 const SidebarContext = createContext(undefined);
 
@@ -113,8 +113,8 @@ export const SidebarLink = ({ link, className, ...props }) => {
   const isActive = location.pathname === link.href;
 
   return (
-    <a
-      href={link.href}
+    <Link
+      to={link.href}
       className={twMerge(
         `flex items-center justify-start gap-2 group/sidebar py-2 px-3 rounded-xl transition-all duration-200 
          ${isActive
@@ -142,6 +142,6 @@ export const SidebarLink = ({ link, className, ...props }) => {
       >
         {link.label}
       </motion.span>
-    </a>
+    </Link>
   );
 };

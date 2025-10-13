@@ -6,6 +6,8 @@ import { useParams } from "react-router-dom";
 import { useQuery } from "@apollo/client/react";
 import { GET_PROJECT_TASKS } from "../Queries/taskQueries";
 import TaskModal from "../components/TaskModal";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 const COLUMNS = ["To Do", "In Progress", "In Review", "QA", "Completed"];
 
@@ -17,9 +19,9 @@ function Board() {
 
     const { loading, error, data } = useQuery(GET_PROJECT_TASKS, { variables: { id: params.id } });
 
-    if (loading) return <div className="text-center text-gray-500 mt-10">Loading tasks...</div>;
+    if (loading) return <LoadingSkeleton />;
 
-    if (error) return <div className="text-center text-red-500 mt-10">Error loading tasks.</div>;
+    if (error) return <ErrorPage />;
 
     return (
         <>

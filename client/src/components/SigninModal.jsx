@@ -1,13 +1,13 @@
 import { useMutation } from "@apollo/client/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import { LOGIN_USER } from "../mutations/userMutations";
 import { toast } from "react-toastify";
-import { useUser } from "../context/userContext";
+import { UserContext } from "../context/userContext";
 
 function SigninModal({ show, onClose, onOpenSignup }) {
-    const { setUser } = useUser();
+    const { loginOrUpdateUser } = useContext(UserContext);
     const [formData, setFormData] = useState({ email: "", password: "" });
     const [loginUser] = useMutation(LOGIN_USER, {
         variables: {
@@ -35,7 +35,7 @@ function SigninModal({ show, onClose, onOpenSignup }) {
             // Show success message
             toast.success('User has been logged in successfully!');
             // Set user in context
-            setUser(response.data.login);
+            loginOrUpdateUser(response.data.login);
             // Reset form
             setFormData({ email: "", password: "" });
             // Close modal

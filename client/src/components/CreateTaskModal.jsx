@@ -5,7 +5,7 @@ import { useMutation, useQuery } from "@apollo/client/react";
 import { GET_USERS } from "../Queries/userQueries";
 import { toast } from "react-toastify";
 import { ADD_TASK } from "../mutations/taskMutations";
-import { GET_PROJECT_TASKS } from "../Queries/taskQueries";
+import { GET_PROJECT_TASKS, GET_TASKS } from "../Queries/taskQueries";
 
 const CreateTaskModal = ({ show, onClose, projectId }) => {
     const INITIAL_STATE = { name: '', description: '', priority: 'low', status: 'new', loggedHours: '', estimatedHours: '', tags: '', userId: '', projectId: '' };
@@ -24,7 +24,7 @@ const CreateTaskModal = ({ show, onClose, projectId }) => {
             userId: taskData.userId || null,
             projectId: projectId,
         },
-        refetchQueries: [{ query: GET_PROJECT_TASKS, variables: { id: projectId } }]
+        refetchQueries: [{ query: GET_PROJECT_TASKS, variables: { id: projectId } }, { query: GET_TASKS }]
     });
 
     const handleChange = (event) => {

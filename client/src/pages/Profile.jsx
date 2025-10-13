@@ -10,9 +10,11 @@ import defaultUserAvatar from "../assets/default-user-avatar.png";
 import { useMutation, useQuery } from "@apollo/client/react";
 import { GET_USER } from "../Queries/userQueries";
 import { UPDATE_USER } from "../mutations/userMutations";
-import { useEffect, useState } from "react";
-import { useUser } from "../context/userContext";
+import { useContext, useEffect, useState } from "react";
+import { UserContext } from "../context/userContext";
 import { useNavigate } from "react-router-dom";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 const USER_AVATARS = {
     'user1-avatar.png': userOneAvatar,
@@ -23,10 +25,10 @@ const USER_AVATARS = {
 };
 
 function Profile() {
-    const { user } = useUser();
+    const { currentUser, loginOrUpdateUser } = useContext(UserContext);
     const navigator = useNavigate();
 
-    const { loading, error, data } = useQuery(GET_USER, { variables: { id: user?.id } });
+    const { loading, error, data } = useQuery(GET_USER, { variables: { id: currentUser?.id } });
     const [userData, setUserData] = useState({});
 
     useEffect(() => {
@@ -37,7 +39,7 @@ function Profile() {
 
     const [updateUser] = useMutation(UPDATE_USER, {
         variables: {
-            id: user?.id,
+            id: currentUser?.id,
             name: userData?.name,
             email: userData?.email,
             password: userData?.password,
@@ -64,9 +66,16 @@ function Profile() {
             return;
         }
 
+        if (userData.password.trim() && userData.password.trim().length < 6) {
+            toast.error("Password must be at least 6 characters long.");
+            return;
+        }
+
         try {
             // Add user
-            await updateUser();
+            const response = await updateUser();
+            // Set user in context
+            loginOrUpdateUser(response.data.updateUser);
             // Show success message
             toast.success('User has been updated successfully!');
         } catch (error) {
@@ -75,15 +84,15 @@ function Profile() {
     };
 
     // Check if user is logged in
-    if (!user) return navigator('/');
+    if (!currentUser) return navigator('/');
 
-    if (loading) return <div className="text-center text-gray-500 mt-10">Loading profile...</div>;
+    if (loading) return <LoadingSkeleton />;
 
-    if (error) return <div className="text-center text-red-500 mt-10">Error fetching profile.</div>;
+    if (error) return <ErrorPage />;
 
     return (
         <motion.div
-            className="bg-gray-50 flex items-center justify-center p-6 mb-10 md:mb-2"
+            className="flex items-center justify-center p-6 mb-10 md:mb-2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}

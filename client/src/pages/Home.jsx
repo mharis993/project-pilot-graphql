@@ -2,16 +2,16 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import SigninModal from "../components/SigninModal";
 import SignupModal from "../components/SignupModal";
-import { useState } from "react";
-import { useUser } from "../context/userContext";
+import { useContext, useState } from "react";
+import { UserContext } from "../context/userContext";
 import { FaTasks, FaUsers, FaFolderOpen } from "react-icons/fa";
 
 function Home() {
     const [showSignin, setShowSignin] = useState(false);
     const [showSignup, setShowSignup] = useState(false);
 
-    const { user } = useUser();
-    const isSignedIn = user?.id;
+    const { currentUser } = useContext(UserContext);
+    const isSignedIn = currentUser?.id;
 
     return (
         <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex flex-col items-center justify-center px-6 py-14 text-center relative">
@@ -28,7 +28,7 @@ function Home() {
                     <div className="flex flex-col items-center mb-12">
                         <h2 className="text-2xl sm:text-3xl font-semibold text-gray-700 mb-2">
                             Welcome back,{" "}
-                            <span className="text-teal-600 font-bold">{user?.name}</span> 👋
+                            <span className="text-teal-600 font-bold">{currentUser?.name}</span> 👋
                         </h2>
                         <p className="text-gray-500 text-sm sm:text-base">
                             Let's continue building something amazing today.

@@ -1,4 +1,5 @@
 import { FaEnvelope, FaPhone, FaEdit, FaTrash, FaMapMarkerAlt, FaGlobe, FaIndustry, } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function ClientCard({ client, onEdit, onDelete }) {
     return (
@@ -31,14 +32,14 @@ function ClientCard({ client, onEdit, onDelete }) {
                         icon: <FaGlobe className="text-blue-500 mt-1 shrink-0" />,
                         label: "Social",
                         value: client.social ? (
-                            <a
-                                href={client.social}
+                            <Link
+                                to={client.social}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-blue-600 font-semibold hover:underline break-all"
                             >
                                 {client.social}
-                            </a>
+                            </Link>
                         ) : (
                             "N/A"
                         ),

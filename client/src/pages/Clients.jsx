@@ -6,6 +6,8 @@ import { useState } from "react";
 import EditClientModal from "../components/EditClientModal";
 import ConfirmDelete from "../components/ConfirmDelete";
 import { DELETE_CLIENT } from "../mutations/clientMutations";
+import LoadingSkeleton from "../components/ui/LoadingSkeleton";
+import ErrorPage from "../components/ui/ErrorPage";
 
 function Clients() {
     const [selectedClient, setSelectedClient] = useState(null);
@@ -31,9 +33,9 @@ function Clients() {
         setShowEditModal(true);
     };
 
-    if (loading) return <div className="text-center text-gray-500 mt-10">Loading clients...</div>;
+    if (loading) return <LoadingSkeleton />;
 
-    if (error) return <div className="text-center text-red-500 mt-10">Error loading clients.</div>;
+    if (error) return <ErrorPage />;
 
     return (
         <div className="p-6 md:mb-2 mb-8">
