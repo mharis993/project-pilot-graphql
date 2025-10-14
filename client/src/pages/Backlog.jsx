@@ -17,7 +17,7 @@ export default function Backlog() {
     const [search, setSearch] = useState("");
     const [filters, setFilters] = useState({ project: "", assignee: "", priority: "" });
 
-    const tasks = data?.tasks || [];
+    const tasks = useMemo(() => data?.tasks || [], [data]);
 
     // Filter + search logic
     const filteredTasks = useMemo(() => {
