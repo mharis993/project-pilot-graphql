@@ -51,7 +51,7 @@ function ProjectCard({ project, logo }) {
                 </div>
 
                 {/* Labels */}
-                <div className="flex flex-wrap gap-2 mb-6 min-h-[40px]">
+                <div className="flex flex-wrap gap-2 mb-6">
                     {project.labels.split(",").map((label) => (
                         <span
                             key={label}

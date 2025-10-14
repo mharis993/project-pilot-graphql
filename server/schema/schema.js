@@ -297,6 +297,7 @@ const Mutation = new GraphQLObjectType({
                         },
                     }),
                 },
+                clientId: { type: GraphQLNonNull(GraphQLID) },
             },
             resolve(parent, args) {
                 return Project.findByIdAndUpdate(
@@ -311,6 +312,7 @@ const Mutation = new GraphQLObjectType({
                             budget: args.budget,
                             estimates: args.estimates,
                             status: args.status,
+                            clientId: args.clientId,
                         },
                     },
                     { new: true }

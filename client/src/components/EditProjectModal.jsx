@@ -44,7 +44,7 @@ function EditProjectModal({ show, onClose, project }) {
             name: projectData.name,
             description: projectData.description,
             status: STATUS_MAPPING[projectData.status],
-            clientId: projectData.client.id,
+            clientId: projectData.clientId || null,
             labels: projectData.labels,
             category: projectData.category,
             avatarUrl: projectData.avatarUrl,
@@ -97,7 +97,7 @@ function EditProjectModal({ show, onClose, project }) {
 
             {/* Modal */}
             <div
-                className="modal fade show"
+                className="modal m-auto fade show"
                 style={{ display: "block" }}
                 aria-modal="true"
                 role="dialog"
@@ -160,7 +160,7 @@ function EditProjectModal({ show, onClose, project }) {
                                     <select
                                         name="clientId"
                                         required
-                                        value={projectData?.client?.id}
+                                        value={projectData?.clientId}
                                         onChange={handleDataChange}
                                         className="w-full rounded-lg border border-gray-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-200 px-3 py-2.5 text-gray-800 transition"
                                     >

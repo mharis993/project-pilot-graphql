@@ -41,7 +41,7 @@ function EditDeleteProject({ project }) {
             <EditProjectModal
                 show={showEditModal}
                 onClose={() => setShowEditModal(false)}
-                project={project}
+                project={{...project, clientId: project?.client?.id}}
             />
 
             <ConfirmDelete

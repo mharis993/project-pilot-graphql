@@ -184,7 +184,7 @@ export default function Backlog() {
             </div>
 
             <TaskModal
-                task={selectedTask}
+                task={{...selectedTask, userId: selectedTask?.user?.id}}
                 show={showTaskModal}
                 onClose={() => setShowTaskModal(false)}
             />

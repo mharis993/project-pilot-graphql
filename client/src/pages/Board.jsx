@@ -5,11 +5,26 @@ import CreateTaskModal from "../components/CreateTaskModal";
 import { useParams } from "react-router-dom";
 import { useQuery } from "@apollo/client/react";
 import { GET_PROJECT_TASKS } from "../Queries/taskQueries";
+import bowAvatar from "../assets/bow-avatar.jpg";
+import cubeAvatar from "../assets/cube-avatar.jpg";
+import fishAvatar from "../assets/fish-avatar.jpg";
+import robotAvatar from "../assets/robot-avatar.jpg";
+import rocketAvatar from "../assets/rocket-avatar.jpg";
+import headphoneAvatar from "../assets/headphone-avatar.jpg";
+import defaultAvatar from "../assets/default-avatar.jpg";
 import TaskModal from "../components/TaskModal";
 import LoadingSkeleton from "../components/ui/LoadingSkeleton";
 import ErrorPage from "../components/ui/ErrorPage";
 
 const COLUMNS = ["To Do", "In Progress", "In Review", "QA", "Completed"];
+const AVATARS = {
+    'bow-avatar.jpg': bowAvatar,
+    'cube-avatar.jpg': cubeAvatar,
+    'fish-avatar.jpg': fishAvatar,
+    'robot-avatar.jpg': robotAvatar,
+    'rocket-avatar.jpg': rocketAvatar,
+    'headphone-avatar.jpg': headphoneAvatar,
+};
 
 function Board() {
     const [showCreateModal, setShowCreateModal] = useState(false);
@@ -23,13 +38,20 @@ function Board() {
 
     if (error) return <ErrorPage />;
 
+    const projectData = data?.projectTasks[0]?.project || {};
+
     return (
         <>
-            <div className="min-h-screen bg-gray-50 p-6 flex flex-col">
+            <div className="p-6 flex flex-col">
                 {/* Header */}
                 <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
-                    <h1 className="text-3xl font-bold text-gray-800">
-                        🗂️ Project Board
+                    <h1 className="flex items-center gap-2 text-3xl font-bold text-gray-800">
+                        <img
+                            src={AVATARS[projectData?.avatarUrl] || defaultAvatar}
+                            alt="Avatar"
+                            className="w-16 h-16 rounded-full object-cover shadow-md border-4 border-teal-500"
+                        />
+                        {projectData?.name || "Project"} Board
                     </h1>
                     <button
                         onClick={() => setShowCreateModal(true)}
@@ -39,7 +61,7 @@ function Board() {
                 </div>
 
                 {/* Scrollable Board */}
-                <div className="flex overflow-x-auto gap-6 pb-6 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 flex-nowrap">
+                <div className="flex overflow-x-auto gap-6 pb-6 flex-nowrap h-fit">
                     {COLUMNS.map((column, index) => (
                         <div
                             key={column}
@@ -47,7 +69,7 @@ function Board() {
                                 flex-shrink-0 
                                 w-[270px] sm:w-[300px] 
                                 bg-white border border-gray-100 rounded-2xl shadow-sm 
-                                p-4 flex flex-col max-h-[78vh] 
+                                p-4 flex flex-col h-fit
                                 ${index === COLUMNS.length - 1 ? "mr-4" : ""}
                             `}
                         >
@@ -60,7 +82,7 @@ function Board() {
                             </h2>
 
                             {/* Scrollable Task Area */}
-                            <div className="flex-1 overflow-y-auto pr-1 space-y-3 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+                            <div className="flex flex-col gap-3 flex-grow">
                                 {data.projectTasks
                                     .filter((task) => task.status === column)
                                     .map((task) => (
@@ -143,7 +165,7 @@ function Board() {
             />
 
             <TaskModal
-                task={selectedTask}
+                task={{...selectedTask, userId: selectedTask?.user?.id}}
                 show={showTaskModal}
                 onClose={() => setShowTaskModal(false)}
             />

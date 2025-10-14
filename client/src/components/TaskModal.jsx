@@ -45,7 +45,7 @@ const TaskModal = ({ show, onClose, task = {} }) => {
             loggedHours: formData.loggedHours,
             estimatedHours: formData.estimatedHours,
             tags: formData.tags,
-            userId: formData.userId,
+            userId: formData.userId || null,
             projectId: task?.project?.id
         },
         refetchQueries: [{ query: GET_TASKS }, { query: GET_PROJECT_TASKS, variables: { id: task?.project?.id } }],
@@ -131,7 +131,7 @@ const TaskModal = ({ show, onClose, task = {} }) => {
                                 <div className="grid md:grid-cols-[1.3fr_1fr] gap-6">
                                     {/* Description (slightly smaller width) */}
                                     <div className="space-y-4">
-                                        <div className="max-w-[45ch]">
+                                        <div className="max-w-[45ch] overflow-scroll">
                                             {formData.description ? (
                                                 <p className="text-gray-700 leading-relaxed text-[15px]">
                                                     {formData.description}
@@ -300,7 +300,7 @@ const TaskModal = ({ show, onClose, task = {} }) => {
                                     </label>
                                     <select
                                         name="userId"
-                                        value={formData?.user?.id || ""}
+                                        value={formData.userId}
                                         onChange={handleChange}
                                         className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                                     >

@@ -34,8 +34,8 @@ const cache = new InMemoryCache({
   }
 });
 
-// const httpLink = new HttpLink({ uri: "http://localhost:5000/graphql" });
-const httpLink = new HttpLink({ uri: "https://project-pilot-n9kf.onrender.com/graphql" });
+const httpLink = new HttpLink({ uri: "http://localhost:5000/graphql" });
+// const httpLink = new HttpLink({ uri: "https://project-pilot-n9kf.onrender.com/graphql" });
 
 const client = new ApolloClient({
   cache: cache,

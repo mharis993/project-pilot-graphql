@@ -40,8 +40,8 @@ export const DELETE_PROJECT = gql`
 `;
 
 export const UPDATE_PROJECT = gql`
-    mutation updateProject($id: ID!, $name: String!, $description: String!, $status: ProjectStatusUpdate!, $labels: String!, $category: String!, $avatarUrl: String!, $budget: String!, $estimates: String!) {
-        updateProject(id: $id, name: $name, description: $description, status: $status, labels: $labels, category: $category, avatarUrl: $avatarUrl, budget: $budget, estimates: $estimates) {
+    mutation updateProject($id: ID!, $name: String!, $description: String!, $status: ProjectStatusUpdate!, $clientId: ID!, $labels: String!, $category: String!, $avatarUrl: String!, $budget: String!, $estimates: String!) {
+        updateProject(id: $id, name: $name, description: $description, status: $status, clientId: $clientId, labels: $labels, category: $category, avatarUrl: $avatarUrl, budget: $budget, estimates: $estimates) {
             id
             name
             description
